@@ -15,6 +15,7 @@ from pypdf import PdfReader           # reads PDF files
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 from PIL import Image
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
@@ -401,8 +402,11 @@ if question:
         "content": answer,
         "sources": sources
     })
-    st.markdown(
-        "<script>window.scrollTo(0, document.body.scrollHeight);</script>",
-        unsafe_allow_html=True
+    components.html(
+        """<script>
+        var main = window.parent.document.querySelector('section.main');
+        if (main) main.scrollTo({top: main.scrollHeight, behavior: 'smooth'});
+        </script>""",
+        height=0
     )
 
