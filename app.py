@@ -411,23 +411,27 @@ if question:
         "content": answer,
         "sources": sources
     })
+    # Unique string per answer forces Streamlit to create a fresh iframe each time
+    st.session_state["scroll_count"] = st.session_state.get("scroll_count", 0) + 1
     components.html(
-        """<script>
-        function scrollDown() {
+        f"""<script>
+        /* scroll#{st.session_state['scroll_count']} */
+        function scrollDown() {{
             var selectors = [
+                '#stMain',
+                '[data-testid="stAppScrollToBottomContainer"]',
                 'section.main',
-                '[data-testid="stAppViewBlockContainer"]',
-                '[data-testid="stMain"]',
+                'main.stMain',
                 '.main'
             ];
-            for (var i = 0; i < selectors.length; i++) {
+            for (var i = 0; i < selectors.length; i++) {{
                 var el = window.parent.document.querySelector(selectors[i]);
-                if (el) { el.scrollTop = el.scrollHeight; return; }
-            }
-        }
-        setTimeout(scrollDown, 100);
-        setTimeout(scrollDown, 500);
-        setTimeout(scrollDown, 1200);
+                if (el) {{ el.scrollTop = el.scrollHeight; return; }}
+            }}
+        }}
+        setTimeout(scrollDown, 150);
+        setTimeout(scrollDown, 600);
+        setTimeout(scrollDown, 1500);
         </script>""",
         height=0
     )
