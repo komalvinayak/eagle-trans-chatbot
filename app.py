@@ -353,7 +353,12 @@ with q3:
             st.rerun()
 
 st.session_state.setdefault("quick_q", None)
-st.session_state.setdefault("history", [])
+if "history" not in st.session_state:
+    st.session_state["history"] = [{
+        "role": "assistant",
+        "content": "Hello! I am the Eagle Trans AI Assistant for Germany Export Operations. Ask me anything about SOP procedures, customer loading yards, preferred transporters, or port free days. I will find the answer from the internal documents and show you the exact source.",
+        "sources": []
+    }]
 
 if not api_key:
     st.info("Groq API key not found. Add it to .streamlit/secrets.toml to begin.")
