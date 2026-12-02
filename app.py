@@ -219,11 +219,20 @@ div[data-testid="stInfo"] {
     color: #0D2137;
 }
 
-/* Chat message assistant bubble */
-div[data-testid="stChatMessage"]:has(img[alt="assistant"]) {
-    background-color: #EAF2FB;
-    border-left: 3px solid #1B6CA8;
+/* User question bubble — blue tint */
+div[data-testid="stChatMessage"][data-role="user"] {
+    background-color: #D6E8F7;
+    border-left: 4px solid #1B6CA8;
     border-radius: 8px;
+    padding: 6px 10px;
+}
+
+/* AI answer bubble — green tint */
+div[data-testid="stChatMessage"][data-role="assistant"] {
+    background-color: #EAF7ED;
+    border-left: 4px solid #2D9B4F;
+    border-radius: 8px;
+    padding: 6px 10px;
 }
 
 /* Divider color */
@@ -423,56 +432,73 @@ if question:
         height=0
     )
 
-# --- Floating scroll-to-bottom arrow (always rendered, like ChatGPT) ---
+# --- Tag chat bubbles with data-role + floating arrow button ---
 components.html("""
 <script>
 (function() {
-    var parent = window.parent.document;
-    if (parent.getElementById('et-scroll-btn')) return;
+    var P = window.parent.document;
 
-    var btn = parent.createElement('button');
+    /* ---- 1. Colour the chat bubbles ---- */
+    function tagMessages() {
+        P.querySelectorAll('[data-testid="stChatMessage"]').forEach(function(el) {
+            var txt = el.textContent || '';
+            /* 🧑 appears inside 🧑‍💼; 🤖 is U+1F916 */
+            if (txt.indexOf('🧑') !== -1) {
+                el.setAttribute('data-role', 'user');
+            } else if (txt.indexOf('🤖') !== -1) {
+                el.setAttribute('data-role', 'assistant');
+            }
+        });
+    }
+    tagMessages();
+    setTimeout(tagMessages, 300);
+    setTimeout(tagMessages, 900);
+    new MutationObserver(tagMessages).observe(P.body, {childList:true, subtree:true});
+
+    /* ---- 2. Floating ↓ arrow button ---- */
+    if (P.getElementById('et-scroll-btn')) return;
+
+    var btn = P.createElement('button');
     btn.id = 'et-scroll-btn';
     btn.title = 'Scroll to latest answer';
-    btn.innerHTML = '&#8595;';
+    btn.textContent = '↓';
     btn.style.cssText = [
-        'position:fixed',
-        'bottom:90px',
-        'right:28px',
-        'width:44px',
-        'height:44px',
-        'border-radius:50%',
-        'background:#1B6CA8',
-        'color:white',
-        'border:none',
-        'font-size:24px',
-        'line-height:1',
-        'cursor:pointer',
-        'display:none',
-        'z-index:99999',
-        'box-shadow:0 2px 10px rgba(0,0,0,0.3)',
-        'align-items:center',
-        'justify-content:center',
-        'transition:opacity 0.2s'
+        'position:fixed','bottom:90px','right:28px',
+        'width:44px','height:44px','border-radius:50%',
+        'background:#1B6CA8','color:white','border:none',
+        'font-size:24px','line-height:44px','text-align:center',
+        'cursor:pointer','display:none','z-index:99999',
+        'box-shadow:0 2px 10px rgba(0,0,0,0.3)'
     ].join(';');
 
-    var main = (
-        parent.querySelector('section.main') ||
-        parent.querySelector('[data-testid="stAppViewBlockContainer"]') ||
-        parent.querySelector('[data-testid="stMain"]') ||
-        parent.querySelector('.main')
-    );
+    var SELECTORS = [
+        'section.main',
+        '[data-testid="stAppViewBlockContainer"]',
+        '[data-testid="stMain"]',
+        '.main'
+    ];
+    var main = null;
+    for (var i = 0; i < SELECTORS.length; i++) {
+        main = P.querySelector(SELECTORS[i]);
+        if (main) break;
+    }
     if (!main) return;
 
-    parent.body.appendChild(btn);
+    P.body.appendChild(btn);
+
+    function updateBtn() {
+        var dist = main.scrollHeight - main.scrollTop - main.clientHeight;
+        btn.style.display = dist > 150 ? 'block' : 'none';
+    }
 
     btn.addEventListener('click', function() {
         main.scrollTo({top: main.scrollHeight, behavior: 'smooth'});
     });
+    main.addEventListener('scroll', updateBtn);
 
-    main.addEventListener('scroll', function() {
-        var dist = main.scrollHeight - main.scrollTop - main.clientHeight;
-        btn.style.display = dist > 150 ? 'flex' : 'none';
-    });
+    /* Show immediately if page already has content below fold */
+    setTimeout(updateBtn, 500);
+    setTimeout(updateBtn, 1200);
 })();
 </script>
 """, height=0)
