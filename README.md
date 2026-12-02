@@ -9,7 +9,7 @@
 The Germany export operations team works with two types of information every day.
 
 **New joinees learning the process:**
-- Need to understand how to create a booking in SCOPE, so they scroll through a 9-page SOP PDF page by page
+- Need to understand how to create a booking in SCOPE, so they scroll through the SOP PDF page by page
 - Need to know VGM submission steps, so they interrupt a senior colleague who has to stop their own work
 - Need to check customs rules for a port or country restriction, so they search the SOP again from the beginning
 
@@ -88,7 +88,7 @@ This assistant makes all of that searchable in plain English. You type a questio
 
 | File | Type | Contents |
 |------|------|----------|
-| GermanySOP.pdf | PDF - 9 pages | Booking in SCOPE, VGM submission, customs rules per port, country restrictions, Annex VII checklist |
+| GermanySOP.pdf | SOP PDF | Booking in SCOPE, VGM submission, customs rules per port, country restrictions, Annex VII checklist |
 | Germany_Dummy_Data.xlsx - Sheet 1 | Excel | Customer transporter and loading yard preferences *(synthetic data, not real)* |
 | Germany_Dummy_Data.xlsx - Sheet 2 | Excel | Port free day records for Hamburg, Bremerhaven, Rotterdam, Duisburg *(synthetic data, not real)* |
 
@@ -121,7 +121,7 @@ This project uses **Naive RAG** - the simplest and most appropriate type for thi
 | Advanced RAG | Adds query rewriting, re-ranking | Large, messy, diverse document sets |
 | Modular RAG | Fully custom pipeline, swappable components | Enterprise production systems |
 
-**Why Naive RAG here:** The Germany SOP is a clean 9-page PDF. The Excel files are structured rows. There is no ambiguity that would require query rewriting or re-ranking. Naive RAG answers correctly and is simple enough to understand, debug, and maintain.
+**Why Naive RAG here:** The Germany SOP is a clean, structured PDF. The Excel files are structured rows. There is no ambiguity that would require query rewriting or re-ranking. Naive RAG answers correctly and is simple enough to understand, debug, and maintain.
 
 ---
 
@@ -141,7 +141,7 @@ Measures the angle between two vectors to find similar meaning, regardless of te
 
 ### Top K = 5
 
-Retrieves the 5 most similar chunks before generating an answer. Right-sized for a 9-page SOP plus two small Excel sheets.
+Retrieves the 5 most similar chunks before generating an answer. Right-sized for the SOP plus two small Excel sheets.
 
 ### Language Model - qwen/qwen3.8-27b via Groq
 
@@ -160,7 +160,7 @@ eagle_trans_chatbot/
 ├── README.md                   ← This file
 │
 ├── data/
-│   ├── GermanySOP.pdf          ← 9-page SOP (place here before running)
+│   ├── GermanySOP.pdf          ← SOP (place here before running)
 │   └── Germany_Dummy_Data.xlsx ← 2 sheets of synthetic data (place here)
 │
 └── .streamlit/
@@ -279,7 +279,7 @@ Free days at Hamburg CTA?
 |-----------------------|--------------------|
 | Filter Excel manually to find customer's preferred transporter | Type question, get answer in 2 seconds with source |
 | Filter Excel manually to find customer's preferred loading yard | Type question, answer from internal Excel sheet |
-| Scroll through 9-page SOP to find VGM submission steps | Ask "how to submit VGM in SCOPE", get step-by-step answer |
+| Scroll through the SOP to find VGM submission steps | Ask "how to submit VGM in SCOPE", get step-by-step answer |
 | New joinee interrupts senior colleague to learn the process | New joinee asks the assistant independently |
 | Check terminal free days by opening and scrolling the Excel file | Type the port and terminal name, get free days instantly |
 | Look up compliance rule for each country per shipment | Ask "is scrap allowed to UAE", get answer from SOP |
