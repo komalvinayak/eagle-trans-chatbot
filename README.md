@@ -6,13 +6,19 @@
 
 ## What Problem Does This Solve?
 
-Every day, before any task begins, someone on the team is searching for information first.
+The Germany export operations team works with two types of information every day.
 
-- A customer sends "1x 40HC Hamburg to Mundra" — team needs to check which loading yard and transporter was used last time → opens Outlook, filters Excel
-- A new joinee needs to submit VGM → scrolls through SOP PDF page by page or interrupts a senior colleague
-- Someone needs free days for Hamburg CTA terminal → searches an internal list that does not exist on Google
+**New joinees learning the process:**
+- Need to understand how to create a booking in SCOPE — scroll through a 9-page SOP PDF page by page
+- Need to know VGM submission steps — interrupt a senior colleague who has to stop their own work
+- Need to check customs rules for a port or country restriction — search the SOP again from the beginning
 
-The information always existed. Finding it took time.
+**Regular employees handling daily shipments:**
+- A booking comes in — need to check which transporter this customer prefers → filter the Excel file manually
+- Need to confirm the customer's preferred loading yard → open Excel, scroll to find the row
+- Need free days for a port terminal before booking the container → search the internal Excel list
+
+The information always existed. Finding it took time and interrupted other people.
 
 This assistant makes all of that searchable in plain English. You type a question. It searches the internal documents. It gives you the answer with the exact source cited — file, page, sheet, row.
 
@@ -265,10 +271,11 @@ Free days at Hamburg CTA?
 
 | Without the Assistant | With the Assistant |
 |-----------------------|--------------------|
-| Open Outlook, search by customer, filter Excel to find loading yard | Type question, get answer in 2 seconds with source |
-| Scroll through 9-page SOP to find VGM steps | Ask "how to submit VGM in SCOPE", get step-by-step answer |
-| Ask senior colleague who stops their work | New joinee asks assistant independently |
-| Check Google for terminal free days (information is internal only) | Type question, answer from internal list |
+| Filter Excel manually to find customer's preferred transporter | Type question, get answer in 2 seconds with source |
+| Filter Excel manually to find customer's preferred loading yard | Type question, answer from internal Excel sheet |
+| Scroll through 9-page SOP to find VGM submission steps | Ask "how to submit VGM in SCOPE", get step-by-step answer |
+| New joinee interrupts senior colleague to learn the process | New joinee asks the assistant independently |
+| Check terminal free days by opening and scrolling the Excel file | Type the port and terminal name, get free days instantly |
 | Look up compliance rule for each country per shipment | Ask "is scrap allowed to UAE", get answer from SOP |
 
 ### Soft Benefits (More Important Than Time Savings)
@@ -304,7 +311,7 @@ Free days at Hamburg CTA?
 | Dummy data only | No real Eagle Trans customer data was used | Run pilot with real SCOPE export data |
 | Single user | Not built for multiple employees simultaneously | Deploy on a server with proper web hosting |
 | In-memory knowledge base | Rebuilds on every restart (15 seconds) | Persist embeddings to disk with numpy or ChromaDB |
-| No SCOPE integration | Reads exported documents, not live SCOPE data | SCOPE API integration in Phase 2 |
+| No live SCOPE integration | Reads exported documents, not live SCOPE data | SCOPE export CSV in Phase 2 |
 | Groq model deprecations | Groq deprecates models frequently | Monitor Groq deprecation page, update `GROQ_MODEL` in `app.py` |
 
 ---
@@ -328,37 +335,6 @@ GROQ_MODEL = "qwen/qwen3.8-27b"   # or whatever is currently active
 ### API key security
 
 The API key is stored in `.streamlit/secrets.toml`. This file is listed in `.gitignore` and must never be committed to GitHub. If you accidentally push it, rotate the key immediately at [console.groq.com](https://console.groq.com).
-
----
-
-## Future Scope
-
-| Phase | What | How |
-|-------|------|-----|
-| Phase 2 | Connect to real SCOPE export data | SCOPE export CSV loaded nightly via scheduled task |
-| Phase 2 | Persist knowledge base to disk | Save embeddings with numpy so restart is instant |
-| Phase 3 | Deploy for full Germany team | Server inside office network, Nginx, HTTPS |
-| Phase 3 | European teams (Belgium, Netherlands) | Same code, different knowledge base per region |
-| Phase 4 | UK / Canada / US offices | Country-specific knowledge bases |
-| Future | Upgrade to Advanced RAG | Add query rewriting and re-ranking for larger document sets |
-| Future | Teams / WhatsApp integration | Wrap query engine as API, connect to Teams bot |
-| Future | Fully offline / air-gapped version | Replace Groq with local Ollama (Llama 3 or Mistral) |
-
----
-
-## Production Deployment (On-Premise)
-
-For real company deployment where data must never leave the company:
-
-1. Buy one server with Nvidia RTX 4090 GPU — approximately Rs 1,75,000 one-time cost
-2. Install Ollama and pull `llama3.1:8b` (fast, fits in 24 GB VRAM)
-3. Replace `Groq` client in `app.py` with `ollama` client
-4. Run Streamlit with `--server.address 0.0.0.0` so the whole network can access it
-5. Use Nginx or Cloudflare Tunnel to give it a proper internal URL
-
-All documents, all embeddings, all queries — everything stays inside the company network.
-
-Monthly cost after that: electricity only — approximately Rs 2,000 to 3,000.
 
 ---
 
