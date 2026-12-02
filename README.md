@@ -96,16 +96,16 @@ This assistant makes all of that searchable in plain English. You type a questio
 
 ## Tech Stack
 
-| Tool | Version | Role | Simple Analogy |
-|------|---------|------|----------------|
-| Python | 3.11 | Core language | The engine |
-| Streamlit | 1.38.0 | Chat interface in the browser | The front desk |
-| PyMuPDF (fitz) | 1.24.9 | Reads PDF files page by page | PDF reader |
-| pandas + openpyxl | 2.0+ / 3.1.5 | Reads Excel rows | Excel reader |
-| sentence-transformers | 3.0.1 | Converts text to 384-dim vectors for search | Translates words into numbers computers understand |
-| scikit-learn | 1.3+ | Cosine similarity search over vectors | Finds the closest match |
-| Groq API | 0.9+ | Runs the language model in the cloud | The librarian who reads and writes the answer |
-| qwen/qwen3.8-27b | via Groq | Language model that generates answers | The brain |
+| Tool | Role | Simple Analogy |
+|------|------|----------------|
+| Python | Core language | The engine |
+| Streamlit | Chat interface in the browser | The front desk |
+| PyMuPDF (fitz) | Reads PDF files page by page | PDF reader |
+| pandas + openpyxl | Reads Excel rows | Excel reader |
+| sentence-transformers | Converts text to 384-dim vectors for search | Translates words into numbers computers understand |
+| scikit-learn | Cosine similarity search over vectors | Finds the closest match |
+| Groq API | Runs the language model in the cloud | The librarian who reads and writes the answer |
+| qwen/qwen3.8-27b | Language model that generates answers | The brain |
 
 No LangChain. No vector database. No complex setup.
 
