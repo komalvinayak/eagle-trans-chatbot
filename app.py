@@ -423,3 +423,56 @@ if question:
         height=0
     )
 
+# --- Floating scroll-to-bottom arrow (always rendered, like ChatGPT) ---
+components.html("""
+<script>
+(function() {
+    var parent = window.parent.document;
+    if (parent.getElementById('et-scroll-btn')) return;
+
+    var btn = parent.createElement('button');
+    btn.id = 'et-scroll-btn';
+    btn.title = 'Scroll to latest answer';
+    btn.innerHTML = '&#8595;';
+    btn.style.cssText = [
+        'position:fixed',
+        'bottom:90px',
+        'right:28px',
+        'width:44px',
+        'height:44px',
+        'border-radius:50%',
+        'background:#1B6CA8',
+        'color:white',
+        'border:none',
+        'font-size:24px',
+        'line-height:1',
+        'cursor:pointer',
+        'display:none',
+        'z-index:99999',
+        'box-shadow:0 2px 10px rgba(0,0,0,0.3)',
+        'align-items:center',
+        'justify-content:center',
+        'transition:opacity 0.2s'
+    ].join(';');
+
+    var main = (
+        parent.querySelector('section.main') ||
+        parent.querySelector('[data-testid="stAppViewBlockContainer"]') ||
+        parent.querySelector('[data-testid="stMain"]') ||
+        parent.querySelector('.main')
+    );
+    if (!main) return;
+
+    parent.body.appendChild(btn);
+
+    btn.addEventListener('click', function() {
+        main.scrollTo({top: main.scrollHeight, behavior: 'smooth'});
+    });
+
+    main.addEventListener('scroll', function() {
+        var dist = main.scrollHeight - main.scrollTop - main.clientHeight;
+        btn.style.display = dist > 150 ? 'flex' : 'none';
+    });
+})();
+</script>
+""", height=0)
