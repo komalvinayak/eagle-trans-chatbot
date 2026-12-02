@@ -11,7 +11,7 @@
 # =============================================================================
 
 import os
-import fitz                          # PyMuPDF — reads PDF files
+from pypdf import PdfReader           # reads PDF files
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -37,10 +37,9 @@ EXCEL_PATH  = os.path.join("data", "Germany_Dummy_Data.xlsx")
 def load_pdf():
     """Read GermanySOP.pdf page by page. Each page becomes one chunk."""
     chunks = []
-    doc = fitz.open(PDF_PATH)
-    for page_num in range(len(doc)):
-        page = doc[page_num]
-        text = page.get_text().strip()
+    reader = PdfReader(PDF_PATH)
+    for page_num, page in enumerate(reader.pages):
+        text = (page.extract_text() or "").strip()
         if len(text) < 20:           # skip blank / nearly blank pages
             continue
         chunks.append({
@@ -48,7 +47,6 @@ def load_pdf():
             "source": "GermanySOP.pdf",
             "detail": f"page {page_num + 1}"
         })
-    doc.close()
     return chunks
 
 
