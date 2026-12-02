@@ -458,20 +458,26 @@ components.html("""
     setTimeout(tagMessages, 900);
     new MutationObserver(tagMessages).observe(P.body, {childList:true, subtree:true});
 
-    /* ---- 2. Floating ↓ arrow button ---- */
-    if (P.getElementById('et-scroll-btn')) return;
+    /* ---- 2. Floating ↓ arrow button — centred at bottom like ChatGPT ---- */
+    var existing = P.getElementById('et-scroll-btn');
+    if (existing) existing.remove();   // remove stale one on rerun
 
     var btn = P.createElement('button');
     btn.id = 'et-scroll-btn';
     btn.title = 'Scroll to latest answer';
-    btn.textContent = '↓';
+    btn.innerHTML = '&#8595;';
     btn.style.cssText = [
-        'position:fixed','bottom:90px','right:28px',
-        'width:44px','height:44px','border-radius:50%',
-        'background:#1B6CA8','color:white','border:none',
-        'font-size:24px','line-height:44px','text-align:center',
-        'cursor:pointer','display:none','z-index:99999',
-        'box-shadow:0 2px 10px rgba(0,0,0,0.3)'
+        'position:fixed',
+        'bottom:100px',
+        'left:50%',
+        'transform:translateX(-50%)',
+        'width:48px','height:48px','border-radius:50%',
+        'background:#1B6CA8','color:white',
+        'border:2px solid #ffffff',
+        'font-size:26px','line-height:46px','text-align:center',
+        'cursor:pointer','display:none','z-index:2147483647',
+        'box-shadow:0 4px 16px rgba(0,0,0,0.35)',
+        'transition:opacity 0.2s'
     ].join(';');
 
     var SELECTORS = [
@@ -479,7 +485,6 @@ components.html("""
         '[data-testid="stAppScrollToBottomContainer"]',
         'main.stMain',
         'section.main',
-        '[data-testid="stMain"]',
         '.main'
     ];
     var main = null;
@@ -493,17 +498,20 @@ components.html("""
 
     function updateBtn() {
         var dist = main.scrollHeight - main.scrollTop - main.clientHeight;
-        btn.style.display = dist > 150 ? 'block' : 'none';
+        btn.style.display = dist > 150 ? 'flex' : 'none';
+        btn.style.alignItems = 'center';
+        btn.style.justifyContent = 'center';
     }
 
     btn.addEventListener('click', function() {
-        main.scrollTo({top: main.scrollHeight, behavior: 'smooth'});
+        var anchor = P.querySelector('[id^="chat-bottom-"]');
+        if (anchor) anchor.scrollIntoView({behavior:'smooth', block:'end'});
+        else main.scrollTo({top: main.scrollHeight, behavior:'smooth'});
     });
     main.addEventListener('scroll', updateBtn);
 
-    /* Show immediately if page already has content below fold */
-    setTimeout(updateBtn, 500);
-    setTimeout(updateBtn, 1200);
+    setTimeout(updateBtn, 400);
+    setTimeout(updateBtn, 1000);
 })();
 </script>
 """, height=0)
