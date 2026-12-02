@@ -327,7 +327,7 @@ st.markdown("**Sample Questions You Can Ask**")
 q1, q2, q3 = st.columns(3)
 
 sop_qs      = ["How do I submit VGM in SCOPE?", "Customs rule for Hamburg port?", "Is scrap allowed to UAE?", "Documents for scrap cargo?"]
-customer_qs = ["Preferred loading yard for Tata Steel?", "Transporter for Bosch India?", "Secondary transporter for Siemens India?", "Loading type for Reliance Industries?"]
+customer_qs = ["Preferred loading yard for Tata Steel?", "Transporter for Bosch India?", "Loading type for Reliance Industries?"]
 port_qs     = ["Free days at Bremerhaven NTB?", "Container deadline at Rotterdam RWG?", "Free days at Duisburg terminal?", "Free days at Hamburg CTA?"]
 
 with q1:
@@ -472,8 +472,10 @@ components.html("""
     ].join(';');
 
     var SELECTORS = [
+        '#stMain',
+        '[data-testid="stAppScrollToBottomContainer"]',
+        'main.stMain',
         'section.main',
-        '[data-testid="stAppViewBlockContainer"]',
         '[data-testid="stMain"]',
         '.main'
     ];
