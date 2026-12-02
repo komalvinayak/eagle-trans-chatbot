@@ -405,12 +405,20 @@ if question:
     components.html(
         """<script>
         function scrollDown() {
-            var main = window.parent.document.querySelector('section.main');
-            if (main) { main.scrollTop = main.scrollHeight; }
+            var selectors = [
+                'section.main',
+                '[data-testid="stAppViewBlockContainer"]',
+                '[data-testid="stMain"]',
+                '.main'
+            ];
+            for (var i = 0; i < selectors.length; i++) {
+                var el = window.parent.document.querySelector(selectors[i]);
+                if (el) { el.scrollTop = el.scrollHeight; return; }
+            }
         }
         setTimeout(scrollDown, 100);
-        setTimeout(scrollDown, 400);
-        setTimeout(scrollDown, 800);
+        setTimeout(scrollDown, 500);
+        setTimeout(scrollDown, 1200);
         </script>""",
         height=0
     )
