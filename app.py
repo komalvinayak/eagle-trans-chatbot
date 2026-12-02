@@ -219,18 +219,18 @@ div[data-testid="stInfo"] {
     color: #0D2137;
 }
 
-/* User question bubble — blue tint */
+/* User question bubble — green */
 div[data-testid="stChatMessage"][data-role="user"] {
-    background-color: #D6E8F7;
-    border-left: 4px solid #1B6CA8;
+    background-color: #EAF7ED;
+    border-left: 4px solid #2D9B4F;
     border-radius: 8px;
     padding: 6px 10px;
 }
 
-/* AI answer bubble — green tint */
+/* AI answer bubble — light blue */
 div[data-testid="stChatMessage"][data-role="assistant"] {
-    background-color: #EAF7ED;
-    border-left: 4px solid #2D9B4F;
+    background-color: #D6E8F7;
+    border-left: 4px solid #1B6CA8;
     border-radius: 8px;
     padding: 6px 10px;
 }
