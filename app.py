@@ -404,8 +404,13 @@ if question:
     })
     components.html(
         """<script>
-        var main = window.parent.document.querySelector('section.main');
-        if (main) main.scrollTo({top: main.scrollHeight, behavior: 'smooth'});
+        function scrollDown() {
+            var main = window.parent.document.querySelector('section.main');
+            if (main) { main.scrollTop = main.scrollHeight; }
+        }
+        setTimeout(scrollDown, 100);
+        setTimeout(scrollDown, 400);
+        setTimeout(scrollDown, 800);
         </script>""",
         height=0
     )
