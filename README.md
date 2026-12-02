@@ -24,6 +24,12 @@ This assistant makes all of that searchable in plain English. You type a questio
 
 ---
 
+## Flow Chart
+
+![How It Works](Flow.svg)
+
+---
+
 ## How It Works — Simple Flow
 
 ```
