@@ -365,7 +365,7 @@ st.markdown("##### Ask me anything")
 
 # --- Chat history ---
 for msg in st.session_state["history"]:
-    avatar = "🧑‍💼" if msg["role"] == "user" else "🦅"
+    avatar = "🧑‍💼" if msg["role"] == "user" else "🤖"
     with st.chat_message(msg["role"], avatar=avatar):
         st.write(msg["content"])
         if msg["role"] == "assistant" and msg.get("sources"):
@@ -389,10 +389,10 @@ if question:
     if question.strip().lower() in GREETINGS:
         answer  = "Hello! I am the Eagle Trans AI Assistant for Germany Export Operations. Ask me anything about customer preferences, loading yards, transporters, free days at ports, or SOP procedures."
         sources = []
-        with st.chat_message("assistant", avatar="🦅"):
+        with st.chat_message("assistant", avatar="🤖"):
             st.write(answer)
     else:
-        with st.chat_message("assistant", avatar="🦅"):
+        with st.chat_message("assistant", avatar="🤖"):
             with st.spinner("Searching internal documents..."):
                 docs            = retrieve(question, all_docs, embeddings, model)
                 answer, sources = get_answer(question, docs, api_key)
