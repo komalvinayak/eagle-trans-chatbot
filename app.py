@@ -411,27 +411,26 @@ if question:
         "content": answer,
         "sources": sources
     })
-    # Unique string per answer forces Streamlit to create a fresh iframe each time
+    # Anchor element placed right after the answer — scrollIntoView targets it directly
     st.session_state["scroll_count"] = st.session_state.get("scroll_count", 0) + 1
+    anchor_id = f"chat-bottom-{st.session_state['scroll_count']}"
+    st.markdown(f'<div id="{anchor_id}"></div>', unsafe_allow_html=True)
     components.html(
         f"""<script>
         /* scroll#{st.session_state['scroll_count']} */
-        function scrollDown() {{
-            var selectors = [
-                '#stMain',
-                '[data-testid="stAppScrollToBottomContainer"]',
-                'section.main',
-                'main.stMain',
-                '.main'
-            ];
-            for (var i = 0; i < selectors.length; i++) {{
-                var el = window.parent.document.querySelector(selectors[i]);
-                if (el) {{ el.scrollTop = el.scrollHeight; return; }}
+        function scrollToAnchor() {{
+            var el = window.parent.document.getElementById('{anchor_id}');
+            if (el) {{
+                el.scrollIntoView({{behavior: 'smooth', block: 'end'}});
+                return true;
             }}
+            return false;
         }}
-        setTimeout(scrollDown, 150);
-        setTimeout(scrollDown, 600);
-        setTimeout(scrollDown, 1500);
+        setTimeout(function() {{
+            if (!scrollToAnchor()) setTimeout(scrollToAnchor, 500);
+        }}, 200);
+        setTimeout(scrollToAnchor, 1000);
+        setTimeout(scrollToAnchor, 2500);
         </script>""",
         height=0
     )
