@@ -263,17 +263,6 @@ div.stButton > button:hover {
 </style>
 """, unsafe_allow_html=True)
 
-# Force scroll to top on every load
-st.markdown("""
-<script>
-    window.scrollTo(0, 0);
-    var observer = new MutationObserver(function() {
-        window.scrollTo(0, 0);
-        observer.disconnect();
-    });
-    observer.observe(document.body, { childList: true, subtree: true });
-</script>
-""", unsafe_allow_html=True)
 
 # --- Main page ---
 st.title("Eagle Trans - Germany Export Operations AI Assistant")
@@ -412,4 +401,8 @@ if question:
         "content": answer,
         "sources": sources
     })
+    st.markdown(
+        "<script>window.scrollTo(0, document.body.scrollHeight);</script>",
+        unsafe_allow_html=True
+    )
 
